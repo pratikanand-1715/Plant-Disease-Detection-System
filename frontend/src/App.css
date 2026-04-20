@@ -1,0 +1,224 @@
+:root {
+  --primary-color: #16a34a;
+  --primary-hover: #15803d;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.app-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  margin: 0 0 10px 0;
+  color: var(--primary-color);
+  letter-spacing: -0.5px;
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.main-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+}
+
+.upload-zone {
+  display: block;
+  width: 100%;
+  min-height: 250px;
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  background-color: #f1f5f9;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.upload-zone:hover {
+  border-color: var(--primary-color);
+  background-color: #f0fdf4;
+}
+
+.upload-zone.has-image {
+  border: none;
+  background-color: transparent;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 250px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.upload-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.preview-image {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.error-message {
+  color: #dc2626;
+  background-color: #fef2f2;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.analyze-btn {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 25px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.analyze-btn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.analyze-btn:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.result-card {
+  margin-top: 30px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: slideUp 0.4s ease;
+}
+
+.result-header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.result-details {
+  padding: 20px;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.result-item:last-child {
+  margin-bottom: 0;
+}
+
+.result-label {
+  color: var(--text-muted);
+}
+
+.result-value {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.disease-name {
+  color: var(--primary-color);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- New Remedy Section Styles --- */
+
+.result-header.status-healthy {
+  background-color: #16a34a; /* Green */
+}
+
+.result-header.status-warning {
+  background-color: #f59e0b; /* Orange */
+}
+
+.result-header.status-danger {
+  background-color: #dc2626; /* Red */
+}
+
+.remedy-section {
+  padding: 0 20px 20px 20px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 10px;
+  padding-top: 15px;
+}
+
+.remedy-section h3 {
+  font-size: 1rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  margin-top: 15px;
+}
+
+.remedy-section p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 0;
+}
+
+.remedy-section ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.remedy-section li {
+  margin-bottom: 6px;
+}
